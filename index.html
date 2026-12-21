@@ -25,19 +25,19 @@
 <footer>© Fashion Invest Africa</footer>
 <section id="membre">
 <h2>Espace membre</h2>
-<form>
+<form id="inscription">
 <label>Nom et prénom</label><br>
-<input type="text" placeholder="Votre nom"><br><br>
+<input type="text" id="nom" placeholder="Votre nom" required><br><br>
 
 <label>Nom d'utilisateur</label><br>
-<input type="text" placeholder="Votre identifiant"><br><br>
+<input type="text" id="identifiant" placeholder="Votre identifiant" required><br><br>
 
-<button type="button" onclick="alert('Mode démonstration : aucune donnée enregistrée.')">
+<button type="submit">
 S'inscrire
 </button>
 </form>
 </section>
-</body>
+
 <nav style="background:#111; padding:15px; text-align:center;">
 <a href="#accueil" style="color:gold;">Accueil</a> |
 <a href="#apropos" style="color:gold;">À propos</a> |
@@ -45,4 +45,14 @@ S'inscrire
 <a href="#membre" style="color:gold;">Espace membre</a> |
 <a href="#contact" style="color:gold;">Contact</a>
 </nav>
+<script>
+document.getElementById("inscription").addEventListener("submit", function(e) {
+  e.preventDefault();
+  const nom = document.getElementById("nom").value;
+  const identifiant = document.getElementById("identifiant").value;
+  localStorage.setItem("membre", JSON.stringify({nom, identifiant}));
+  alert("Inscription enregistrée en démonstration !");
+});
+</script>
+</body>
 </html>
